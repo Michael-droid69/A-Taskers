@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dxjo7p342gctr"]
+
+[ext_resource type="Script" uid="uid://di4yofokpitbf" path="res://ArthurPlayer.gd" id="1_5ttjs"]
+[ext_resource type="PackedScene" uid="uid://l557a35457tg" path="res://Arthur.glb" id="2_mq5ju"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qprpu"]
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_5ttjs"]
+
+[node name="ArthurPlayer" type="CharacterBody3D" unique_id=1113573379]
+script = ExtResource("1_5ttjs")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=703389353]
+transform = Transform3D(-0.9994203, 0.024085578, -0.024063066, -0.0020254375, 0.6634627, 0.7482066, 0.033985935, 0.74782157, -0.6630293, 0.060599566, 2.716474, -1.6325147)
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=128253051]
+transform = Transform3D(0.99999994, 1.8626451e-09, 0, 1.8626451e-09, 1, 0, -3.7252903e-09, 0, 1, 0, 0, 0)
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=524902972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6697505, 0)
+shape = SubResource("CapsuleShape3D_qprpu")
+
+[node name="Arthur" parent="." unique_id=1795708204 instance=ExtResource("2_mq5ju")]
+
+[node name="AnimationTree" type="AnimationTree" parent="Arthur" unique_id=1051943025]
+tree_root = SubResource("AnimationNodeBlendSpace1D_5ttjs")
+anim_player = NodePath("../AnimationPlayer")
+parameters/blend_position = 0.0
+
+[editable path="Arthur"]

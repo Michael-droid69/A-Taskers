@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://hgg2fyxi4qrt"]
+
+[ext_resource type="Script" uid="uid://b8y4wj61as1w6" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://l557a35457tg" path="res://Arthur.glb" id="2_i3pqv"]
+[ext_resource type="AnimationLibrary" uid="uid://dakdq6wm1cjue" path="res://idle.glb" id="3_hqtel"]
+[ext_resource type="AnimationLibrary" uid="uid://sgqevjkgkeby" path="res://run.glb" id="4_sweqy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onrkg"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1483581322]
+script = ExtResource("1_onrkg")
+SPEED = 2.0
+
+[node name="Arthur" parent="." unique_id=1795708204 instance=ExtResource("2_i3pqv")]
+
+[node name="Skeleton3D" parent="Arthur/Skinned Mesh 0" parent_id_path=PackedInt32Array(1795708204, 1468014571) index="0" unique_id=1690956084]
+bones/1/position = Vector3(-0.018583523, 0.049801968, 0.8706406)
+bones/1/rotation = Quaternion(0.78994673, 0.02670973, -0.0059830747, 0.61256427)
+bones/3/rotation = Quaternion(-0.00483851, 0.010536838, 0.012818983, 0.99985063)
+bones/4/rotation = Quaternion(-0.024432786, 0.024143007, -0.028273573, 0.99900997)
+bones/5/rotation = Quaternion(0.26621693, -0.020170735, 0.01365511, 0.9636054)
+bones/6/rotation = Quaternion(-0.1677918, -0.010878096, 0.021661755, 0.9855245)
+bones/8/rotation = Quaternion(-0.5965972, -0.23022003, -0.32285848, 0.69773424)
+bones/9/rotation = Quaternion(-0.14280447, 0.72001606, -0.48415235, 0.47621447)
+bones/10/rotation = Quaternion(0.27068377, 0.0309706, -0.060445912, 0.96026945)
+bones/11/rotation = Quaternion(0.09719678, 0.01571065, -0.011153994, 0.9950787)
+bones/13/rotation = Quaternion(-0.58598745, 0.25602403, 0.3529859, 0.6829872)
+bones/14/rotation = Quaternion(-0.07727421, 0.6378139, -0.61154175, -0.4617778)
+bones/15/rotation = Quaternion(0.33934265, 0.19302998, 0.032057922, 0.920086)
+bones/16/rotation = Quaternion(0.15218727, -0.012884671, 0.010366621, 0.98821336)
+bones/18/rotation = Quaternion(0.9372475, 0.023831584, -0.0029383474, 0.3478371)
+bones/19/rotation = Quaternion(0.12114752, 0.0019148939, -0.00024336757, 0.9926327)
+bones/20/rotation = Quaternion(-0.59553605, 0.011063556, 0.018290944, 0.80304414)
+bones/21/rotation = Quaternion(-0.00013714466, 0.9643068, -0.26478747, -0.0004995225)
+bones/23/rotation = Quaternion(0.9978612, 0.032548044, -0.0040129987, -0.056547556)
+bones/24/rotation = Quaternion(0.080393724, 0.0018645078, -0.00016000064, 0.99676144)
+bones/25/rotation = Quaternion(-0.59349746, 0.014719896, -0.015945992, 0.80454326)
+bones/26/rotation = Quaternion(0.0035849698, 0.9157637, -0.40170136, -7.0468514e-06)
+
+[node name="AnimationPlayer" parent="Arthur" index="1" unique_id=248504988]
+libraries/idle = ExtResource("3_hqtel")
+libraries/run = ExtResource("4_sweqy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=524121891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47277653, 0)
+shape = SubResource("CapsuleShape3D_onrkg")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=2130843608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1090342695]
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=406172284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, 0)
+
+[editable path="Arthur"]
