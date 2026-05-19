@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b2eeh5kfw6nvl"]
+
+[ext_resource type="PackedScene" uid="uid://fyeb4s5ylgas" path="res://Inside/House_interior-col.glb" id="1_2gnvx"]
+[ext_resource type="Script" uid="uid://djo1og06lly45" path="res://interior.gd" id="1_h30bc"]
+[ext_resource type="PackedScene" uid="uid://hgg2fyxi4qrt" path="res://player.tscn" id="3_h30bc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_70eci"]
+
+[sub_resource type="Environment" id="Environment_qxdoh"]
+background_mode = 1
+ambient_light_color = Color(1, 0.28627452, 0.007843138, 1)
+ambient_light_energy = 0.6
+
+[node name="Interior" type="Node3D" unique_id=2093797558]
+script = ExtResource("1_h30bc")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1584987108]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.2812114, 2.8028426, -0.2491129)
+
+[node name="ExitZone" type="Area3D" parent="." unique_id=892216410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.492135, 3.343431, -0.91206837)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitZone" unique_id=1868310778]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.82077503, -0.6052463, -0.6675658)
+shape = SubResource("BoxShape3D_70eci")
+
+[node name="House_interior-col2" parent="." unique_id=331250731 instance=ExtResource("1_2gnvx")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 2.839098, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=15962823]
+transform = Transform3D(0.7071068, -0.18301271, 0.6830127, 0, 0.9659259, 0.25881907, -0.7071068, -0.18301271, 0.6830127, 0, 6.0961213, 0)
+light_color = Color(1, 0.75686276, 0.10980392, 1)
+light_energy = 3.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1998406404]
+environment = SubResource("Environment_qxdoh")
+
+[node name="RoomBounceLight" type="OmniLight3D" parent="." unique_id=1502770711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21029258, 4.1214867, -0.3265581)
+light_color = Color(1, 0.85882354, 0.21568628, 1)
+light_energy = 2.0
+omni_range = 23.589
+
+[node name="Player2" parent="." unique_id=432440981 groups=["player"] instance=ExtResource("3_h30bc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5551324, 1.7711847, -1.0526658)
+
+[editable path="House_interior-col2"]

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cscpofq0or4jq"
+path="res://.godot/imported/Bush_2_F_Color1.obj-06d83d2c70ec491e652d63be6b70833f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Bush_2_F_Color1.obj-06d83d2c70ec491e652d63be6b70833f.mesh"]
+
+source_file="res://Houses/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/obj/Bush_2_F_Color1.obj"
+dest_files=["res://.godot/imported/Bush_2_F_Color1.obj-06d83d2c70ec491e652d63be6b70833f.mesh", "res://.godot/imported/Bush_2_F_Color1.obj-06d83d2c70ec491e652d63be6b70833f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

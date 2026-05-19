@@ -1,0 +1,30 @@
+# Godot Git Ignore 
+
+# ==========================================
+# Godot Engine Temporary & Build Files
+# ==========================================
+.godot/
+*.translation
+
+# ==========================================
+# Heavy 3D Art Source Files (Don't track in Git)
+# ==========================================
+*.blend
+*.blend1
+*.fbx
+*.obj
+*.max
+
+# ==========================================
+# Massive Raw Texture Folders
+# ==========================================
+**/Textures/
+**/textures/
+*.png.import
+*.jpg.import
+
+# ==========================================
+# Windows System Garbage
+# ==========================================
+Thumbs.db
+desktop.ini

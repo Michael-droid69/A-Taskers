@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dah5ehcuc2xtd"]
+
+[ext_resource type="Script" uid="uid://bgpcjie8ep4c6" path="res://motorcycle.gd" id="1_ayc63"]
+[ext_resource type="PackedScene" uid="uid://kpw63kqg8mrv" path="res://Vehicles/Motorcycle.glb" id="1_uogcr"]
+[ext_resource type="PackedScene" uid="uid://cvgjwaxlb5gy2" path="res://Assets/ride.glb" id="3_ayc63"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w5sw2"]
+size = Vector3(1.5, 1, 3.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_w5sw2"]
+
+[node name="Motorcycle" type="CharacterBody3D" unique_id=1201029919]
+script = ExtResource("1_ayc63")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=888451642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5309317, 0)
+shape = SubResource("BoxShape3D_w5sw2")
+
+[node name="BikeMesh" type="Node3D" parent="." unique_id=173497594]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
+
+[node name="Motorcycle2" parent="BikeMesh" unique_id=1744570719 instance=ExtResource("1_uogcr")]
+
+[node name="MountPoint" type="Marker3D" parent="." unique_id=1134859504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2970413, 0.42915988)
+
+[node name="RideMesh" parent="MountPoint" unique_id=1206201061 instance=ExtResource("3_ayc63")]
+transform = Transform3D(-0.99660295, 0, -0.08235597, 0.0545804, 0.74885166, -0.66048634, 0.061672404, -0.66273767, -0.7463078, 0, -0.4567151, 0.18411386)
+visible = false
+
+[node name="DismountPoint" type="Marker3D" parent="." unique_id=448071335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73514616, 0.30558658, -0.09866929)
+
+[node name="InteractZone" type="Area3D" parent="." unique_id=1739385285 groups=["bike_zone"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone" unique_id=2105498169]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.4744239, 0)
+shape = SubResource("SphereShape3D_w5sw2")
+
+[editable path="BikeMesh/Motorcycle2"]
